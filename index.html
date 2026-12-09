@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misleading Headline Detector</title>
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header><div class="mast"><strong>Headline Detector</strong></div></header>
+<main>
+  <h1>Does the headline hold up?</h1>
+  <p class="intro">Compare a headline with the article behind it. See which sentences support the claim and where the wording changes.</p>
+  <div class="workspace">
+    <form id="editor" method="post" action="/analyze">
+      <div class="section-head"><h2>Article input</h2></div>
+      <label for="headline">Headline</label>
+      <textarea id="headline" name="headline" rows="2" required maxlength="1000" placeholder="Enter the headline">$headline</textarea>
+      <label for="article">Article text</label>
+      <textarea id="article" name="article" rows="8" required maxlength="150000" placeholder="Paste the article here">$article</textarea>
+      <div class="actions"><button type="submit">Analyze headline <span aria-hidden="true">→</span></button><a id="clear" href="/">Clear</a></div>
+      <p id="error" role="alert" $error_hidden>$error</p>
+    </form>
+    <section id="panel" aria-live="polite" aria-atomic="true">
+      <div class="section-head"><h2>Analysis</h2></div>
+      <div id="empty" $empty_hidden><p>Run the detector to see the predicted label and evidence.</p></div>
+      <div id="output" $output_hidden>
+        <h3 id="verdict" class="$verdict_class">$verdict</h3><p id="explanation">$explanation</p>
+        <h4>Closest article sentences</h4>
+        <p class="hint">Cosine similarity measures wording overlap on a 0–1 scale.</p>
+        <ol id="evidence">$evidence</ol>
+      </div>
+    </section>
+  </div>
+</main>
+</body></html>
